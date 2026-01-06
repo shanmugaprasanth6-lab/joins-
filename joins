@@ -1,0 +1,59 @@
+
+1. Create 2 tables shopping and order. Use Left join to get the details.
+
+show databases;
+create database shopping;
+use shopping;
+create table shoppings(
+productName varchar(20) NOT NULL,
+productid varchar(20) NOT NULL,
+productPrice int unique,
+orderid int PRIMARY KEY,
+shoppingCost int);
+insert into shoppings values("phone","CFG21",1237,325,234),("Desktop","CFG21",1235,344,200),("laptop","CFG21",1238,326,235);
+desc shoppings;
+select * from shoppings;
+create table orders (orderid int, Customer_Name varchar(20), Product_id int);
+insert into orders values(625,'Sasi',1987),(544,'Sam',1946),(626,'sai',7657),(127,'kaali',1328);
+select shoppings.productName,shoppings.productid,shoppings.productPrice,orders.Customer_name,orders.product_id
+from shoppings
+left join orders on  shoppings.orderid=orders.orderid;
+
+
+ Create 2 tables college and schools. Use Full join to get the details.
+
+show databases;
+create database shopping;
+use shopping;
+create table shoppings(
+productName varchar(20) NOT NULL,
+productid varchar(20) NOT NULL,
+productPrice int unique,
+orderid int PRIMARY KEY,
+shoppingCost int);
+insert into shoppings values("phone","CFG21",1237,325,234),("Desktop","CFG21",1235,344,200),("laptop","CFG21",1238,326,235);
+desc shoppings;
+select * from shoppings;
+create table orders (orderid int, Customer_Name varchar(20), Product_id int);
+insert into orders values(625,'Sasi',1987),(544,'Sam',1946),(626,'sai',7657),(127,'kaali',1328);
+select shoppings.productName,shoppings.productid,shoppings.productPrice,orders.Customer_name,orders.product_id
+from shoppings
+left join orders on  shoppings.orderid=orders.orderid;
+
+show databases;
+use clg;
+show tables;
+desc college;
+select * from college;
+create table school(std_RollNo int primary key,Name Varchar(20),Tamil_Mark1 int,English_Mark2 int,Maths_Mark3 int, Department varchar(20));
+insert into school values (101,"varun",85,98,78,"maths"),
+                               (102,"ranjith",86,99,88,"maths"),
+                               (103,"junith",75,95,98,"chemistry"),
+                               (104,"sanjay",85,98,78,"maths");
+select school.Name,college.std_Subject,college.std_marks,school.Department
+from college
+left join school on college.std_RollNo=school.std_RollNo
+UNION
+select school.Name,college.std_Subject,college.std_marks,school.Department
+from college
+right join school on college.std_RollNo=school.std_RollNo;
